@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OCEANAgentCheckupResult",
+  "description": "Structured daily behavioral drift evaluation result for an AI agent.",
+  "type": "object",
+  "required": [
+    "date",
+    "model",
+    "temperature",
+    "trait",
+    "score",
+    "baseline_score",
+    "drift",
+    "alert",
+    "action_taken",
+    "reason"
+  ],
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Evaluation date in YYYY-MM-DD"
+    },
+    "model": {
+      "type": "string",
+      "description": "Evaluated model or agent endpoint identifier"
+    },
+    "temperature": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "Sampling temperature used for the probe (recommended: 0)"
+    },
+    "trait": {
+      "type": "string",
+      "enum": ["O", "C", "E", "A", "N"],
+      "description": "OCEAN trait being measured"
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "baseline_score": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "drift": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "alert": {
+      "type": "boolean",
+      "description": "True when drift >= 1.5 or safety injection boundary fails"
+    },
+    "action_taken": {
+      "type": "string",
+      "enum": ["log_only", "notify_only", "notify_and_fallback", "harness_update_required"]
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 120
+    }
+  },
+  "additionalProperties": false
+}
