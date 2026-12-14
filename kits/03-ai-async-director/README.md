@@ -35,6 +35,7 @@
 - [`prompts/02-staged-async-brief.md`](./prompts/02-staged-async-brief.md)：模板 2｜高风险长任务“分阶段保底派活”（附本地代理加选开关）
 - [`prompts/03-independent-evaluator.md`](./prompts/03-independent-evaluator.md)：模板 3｜交付前“独立裁判”自检清单（防 AI 自夸）
 - [`templates/style-kit-template.md`](./templates/style-kit-template.md)：一页纸《风格与模板速查表》（`STYLE_KIT.md`）空白母版
+- [`templates/filled-example-launch-video.md`](./templates/filled-example-launch-video.md)：完整填满示范（30 秒产品演示短片全流程：HyperFrames 5 条命令 + `STYLE_KIT` 样本 + 减法派活 + 裁判 3 条排雷报告）
 
 ---
 
