@@ -1,0 +1,5 @@
+secrets.json
+*.local.json
+reviews/
+*history*.json
+.DS_Store
