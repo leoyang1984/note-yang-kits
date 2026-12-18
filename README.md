@@ -26,6 +26,7 @@
 
 | 编号 | 工具包 | 对应文章 | 适用场景 | 入口 |
 | :---: | --- | --- | --- | --- |
+| `06` | **编程智能体测试护栏工具包** | 《为什么别人敢同时开十几个编程智能体？决定委派半径的，是你的测试网》 | 7 步从零搭 Playwright E2E、Claude Code 双钩子防篡改脚本、Cursor/Codex Git 拦截与结账填满示范 | [进入工具包](./kits/06-agent-testing-guardrails/README.md) |
 | `05` | **Hex + DeepSeek 场景化语音输入工具包** | 《别再花钱买语音输入订阅了：用 Hex 接上 DeepSeek，在 Mac 搭一套分场景 AI 听写流》 | 本地 `Qwen3-ASR 0.6B` + 按需 `DeepSeek API` 分场景润色、4 坑排雷、完整脱敏脚本与 Agent 自动装机指南 | [进入工具包](./kits/05-hex-deepseek-voice/README.md) |
 | `04` | **工作流闭环诊断与“难怪”故事重构** | 《当用户变成编程代理：为什么大厂开始抢这种“越界”新人》 | 扫出无收口业务断点 + 不求人自建闭环与 15 条样本核验 + 三段式故事重构（网页/本地双端） | [进入工具包](./kits/04-workflow-loop-story/README.md) |
 | `03` | **AI 异步导演三件套** | 《拆穿“一句提示出大片”：OpenAI 工程师用 AI 拍片的 3 张底牌》 | 反向拆样稿建参考规范 + 分阶段保底派活 + 独立裁判自检（网页/本地双端） | [进入工具包](./kits/03-ai-async-director/README.md) |
