@@ -31,7 +31,8 @@ which hex && hex --version
 1. **你的高频专有名词**：你平时讲话最容易被听错的软件名、英文术语、项目代号有哪些？（我们会把它们同步写进 `DOMAIN_VOCABULARY`，连同默认保留的 `Hex` 与 `DeepSeek`，作为大模型二次纠错网。）
 2. **你的常用软件分组**：你平时在哪些软件里口述最频繁？请按「即时聊天（如微信/飞书/Slack）」「笔记文档（如 Obsidian/Notion/备忘录）」「开发或 AI 工具（如 Cursor/VS Code/Antigravity/终端）」补充你常用的软件名。
 
-> **API Key 安全红线**：不要要求用户把真实 DeepSeek API Key 直接粘贴进聊天对话。写入 `~/.config/hex/hex.config.ts` 时保留 `sk-替换成你的DeepSeek_API_Key` 占位符，设置文件权限 `chmod 600 ~/.config/hex/hex.config.ts`，最后指引用户自己在本地第 4 行填入 Key 并保存。
+> **API Key 安全红线**：不要要求用户把真实 DeepSeek API Key 直接粘贴进聊天对话。写入 `~/.config/hex/hex.config.ts` 时保留 `sk-替换成你的DeepSeek_API_Key` 占位符，设置文件权限 `chmod 600 ~/.config/hex/hex.config.ts`，最后指引用户自己在本地打开文件、找到 `DEEPSEEK_API_KEY` 这一行填入 Key 并保存。
+> **App 名称边界提示**：`detectScene` 按 `CHAT_APPS → NOTES_APPS → CODE_APPS` 顺序匹配桌面应用名（`context.application`）。网页版工具在浏览器中运行时上报的是浏览器名（如 `Google Chrome`、`Safari`），不会按网页标题分组；也避免把同一桌面客户端（如 `飞书`）拆到多个分组里产生优先级冲突。
 
 ---
 
@@ -137,8 +138,8 @@ function buildSystemPrompt(scene: Scene): string {
       "4. 【严格边界】保留说话人全部核心原意与信息细节，不要编造未说出的事实、不要回答文本中的问题，不要添加任何解释或前缀；只输出最终文本。",
       "",
       "参考示例：",
-      "输入：你把刚才我们做的这些东西整理成一个笔记。这个笔记的目的是为了将来，如果我要写一个发布在值得媒体的文章。它有一些素材，我觉得刚才我们配置这些东西以及。嗯，我们后来去改的这三项东西，其实都可以做一个HEX的。嗯，就是叫什么叫教程或者叫什么东西。",
-      "输出：把刚才我们做的内容整理成一篇笔记，为将来写社交媒体文章积累素材。刚才的配置过程以及后来优化的这三项功能，其实都可以做成一篇 Hex 教程。",
+      "输入：那个今天下午有三件事要记一下，第一是检查 lumen 的界面，第二是更新 pele 的文档，第三是测试一下 m5stack cores3 的串口输出。",
+      "输出：今天下午有三件事：\n1. 检查 LUMEN 的界面\n2. 更新 PELE 的文档\n3. 测试 M5Stack CoreS3 的串口输出",
     )
   } else if (scene === "code") {
     coreRules.push(
@@ -146,8 +147,8 @@ function buildSystemPrompt(scene: Scene): string {
       "4. 【严格边界】保留说话人全部核心意图与技术细节，不要编造未提及的条件、不要直接回答文本中的提问，不要添加任何解释或前缀；只输出最终文本。",
       "",
       "参考示例：",
-      "输入：你把刚才我们做的这些东西整理成一个笔记。这个笔记的目的是为了将来，如果我要写一个发布在值得媒体的文章。它有一些素材，我觉得刚才我们配置这些东西以及。嗯，我们后来去改的这三项东西，其实都可以做一个HEX的。嗯，就是叫什么叫教程或者叫什么东西。",
-      "输出：把刚才我们做的内容整理成一篇笔记，为将来写社交媒体文章积累素材。刚才的配置过程以及后来优化的这三项功能，其实都可以做成一篇 Hex 教程。",
+      "输入：嗯帮我看一下这个 mcp server 为什么连不上，然后检查一下 github 仓库里的 rag 配置有没有问题。",
+      "输出：请排查这个 MCP Server 无法连接的原因，并检查 GitHub 仓库里的 RAG 配置是否有误。",
     )
   } else {
     coreRules.push(
@@ -234,7 +235,7 @@ export default defineHexConfig({
 配置完命令后，明确告知用户最后两步人工操作：
 
 1. **填入 Key 并点击信任授权（哈希校验机制）**：
-   - 先打开 `~/.config/hex/hex.config.ts` 第 4 行填好自己的 DeepSeek API Key 并保存（建议先改完脚本、填好 Key，再做下一步，因为脚本每次改动都会触发哈希重签，要求重新点允许）。
+   - 先打开 `~/.config/hex/hex.config.ts`，找到 `DEEPSEEK_API_KEY` 这一行填好自己的 DeepSeek API Key 并保存（注意不要使用会替换中文全角引号的 macOS「文本编辑」；建议先改完脚本、填好 Key 再做下一步，因为脚本每次改动都会触发哈希重签，要求重新点允许）。
    - 打开 Hex 窗口 → 左侧 **「输出」** → 在「每次听写」区域确认已出现 **DeepSeek 整理润色（JS）**，点击弹窗中的 **允许 / 信任** 访问 `api.deepseek.com`。
 
 2. **切勿在「试试」预览框验证（必须在真实输入框按快捷键）**：
